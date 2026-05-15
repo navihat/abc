@@ -1,0 +1,64 @@
+<%- include('partials/header', { title: 'Đăng tải tài liệu' }) %>
+
+<div class="page-banner">
+  <div class="container">
+    <h1>📤 Đăng Tải Tài Liệu</h1>
+    <p>Chia sẻ tài liệu của bạn với cộng đồng học tập</p>
+  </div>
+</div>
+
+<div class="container section">
+  <div class="form-container">
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <% if (success) { %>
+      <div class="alert alert-success"><%= success %></div>
+    <% } %>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data" class="upload-form">
+      <div class="form-group">
+        <label for="title">Tiêu đề tài liệu *</label>
+        <input type="text" id="title" name="title" required placeholder="VD: Giáo trình Toán Cao Cấp A1">
+      </div>
+      <div class="form-group">
+        <label for="subject">Môn học *</label>
+        <select id="subject" name="subject" required>
+          <option value="">-- Chọn môn học --</option>
+          <option value="Toán học">Toán học</option>
+          <option value="Lập trình">Lập trình</option>
+          <option value="Vật lý">Vật lý</option>
+          <option value="Hóa học">Hóa học</option>
+          <option value="Kinh tế">Kinh tế</option>
+          <option value="Ngữ văn">Ngữ văn</option>
+          <option value="Tiếng Anh">Tiếng Anh</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="description">Mô tả</label>
+        <textarea id="description" name="description" rows="4" placeholder="Mô tả nội dung tài liệu..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="file">File tài liệu * <small>(PDF, DOC, DOCX, PPT, PPTX — tối đa 20MB)</small></label>
+        <div class="file-upload-area" id="fileArea">
+          <input type="file" id="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx" required class="file-input">
+          <div class="file-upload-label">
+            <span class="file-icon">📂</span>
+            <span id="fileName">Kéo thả hoặc nhấn để chọn file</span>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg">⬆ Tải lên</button>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById('file').addEventListener('change', function() {
+  const name = this.files[0] ? this.files[0].name : 'Kéo thả hoặc nhấn để chọn file';
+  document.getElementById('fileName').textContent = name;
+});
+</script>
+
+<%- include('partials/footer') %>

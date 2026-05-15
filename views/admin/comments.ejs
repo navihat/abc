@@ -1,0 +1,37 @@
+<%- include('../partials/header', { title: 'Quản lý bình luận' }) %>
+
+<div class="admin-layout">
+  <%- include('../partials/admin-nav') %>
+
+  <div class="admin-main">
+    <h1 class="admin-title">💬 Quản lý bình luận</h1>
+
+    <table class="admin-table">
+      <thead>
+        <tr><th>#</th><th>Tài liệu</th><th>Người bình luận</th><th>Nội dung</th><th>Đánh giá</th><th>Ngày</th><th>Xóa</th></tr>
+      </thead>
+      <tbody>
+        <% comments.forEach((c, i) => { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td><a href="/documents/<%= c.document_id %>"><%= c.doc_title %></a></td>
+          <td>
+            <strong><%= c.name %></strong><br>
+            <small><%= c.email %></small>
+          </td>
+          <td class="comment-content-cell"><%= c.content %></td>
+          <td><span class="stars-yellow"><%= '★'.repeat(c.rating) %></span></td>
+          <td><%= new Date(c.created_at).toLocaleDateString('vi-VN') %></td>
+          <td>
+            <form action="/admin/comments/delete/<%= c.id %>" method="POST" onsubmit="return confirm('Xóa bình luận này?')">
+              <button type="submit" class="btn-sm btn-delete">🗑 Xóa</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

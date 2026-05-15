@@ -1,0 +1,107 @@
+<%- include('partials/header', { title: 'Giới thiệu & Liên hệ' }) %>
+
+<div class="page-banner">
+  <div class="container">
+    <h1>ℹ️ Giới Thiệu & Liên Hệ</h1>
+  </div>
+</div>
+
+<div class="container section">
+
+  <!-- Phần 1: Giới thiệu -->
+  <section class="about-section">
+    <h2 class="section-title">Về HọcTập Docs</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          <strong>HọcTập Docs</strong> là nền tảng chia sẻ tài liệu học tập trực tuyến miễn phí,
+          được xây dựng bởi cộng đồng sinh viên dành cho sinh viên Việt Nam.
+        </p>
+        <p>
+          Chúng tôi tin rằng tri thức nên được chia sẻ rộng rãi. Mỗi tài liệu được đăng tải
+          đều góp phần giúp hàng ngàn bạn sinh viên học tốt hơn, vượt qua kỳ thi và phát triển bản thân.
+        </p>
+        <p>
+          Với hơn <strong>500+ tài liệu</strong> từ nhiều môn học khác nhau, HọcTập Docs là
+          người bạn đồng hành đáng tin cậy trong hành trình học tập của bạn.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Tài liệu</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1000+</div>
+          <div class="stat-label">Sinh viên</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Môn học</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Miễn phí</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phần 2: Thông tin liên hệ -->
+  <section class="about-section">
+    <h2 class="section-title">Thông Tin Liên Hệ</h2>
+    <div class="contact-info-grid">
+      <div class="contact-info-card">
+        <div class="contact-icon">📧</div>
+        <h4>Email</h4>
+        <p>contact@hoctapdocs.vn</p>
+        <p>support@hoctapdocs.vn</p>
+      </div>
+      <div class="contact-info-card">
+        <div class="contact-icon">📞</div>
+        <h4>Điện thoại</h4>
+        <p>0123 456 789</p>
+        <p>Thứ 2 – Thứ 6: 8:00 – 17:00</p>
+      </div>
+      <div class="contact-info-card">
+        <div class="contact-icon">📍</div>
+        <h4>Địa chỉ</h4>
+        <p>123 Đường Học Tập</p>
+        <p>Quận 1, TP. Hồ Chí Minh</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phần 3: Form gửi ý kiến -->
+  <section class="about-section">
+    <h2 class="section-title">Gửi Ý Kiến</h2>
+    <div class="form-container">
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+      <% if (success) { %>
+        <div class="alert alert-success"><%= success %></div>
+      <% } %>
+      <form action="/about/contact" method="POST" class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Họ tên *</label>
+            <input type="text" id="name" name="name" required placeholder="Nguyễn Văn A">
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required placeholder="email@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Nội dung *</label>
+          <textarea id="message" name="message" required rows="5" placeholder="Ý kiến, góp ý hoặc câu hỏi của bạn..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">📨 Gửi ý kiến</button>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<%- include('partials/footer') %>

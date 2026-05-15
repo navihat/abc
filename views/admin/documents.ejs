@@ -1,0 +1,38 @@
+<%- include('../partials/header', { title: 'Quản lý tài liệu' }) %>
+
+<div class="admin-layout">
+  <%- include('../partials/admin-nav') %>
+
+  <div class="admin-main">
+    <div class="admin-header-row">
+      <h1 class="admin-title">📄 Quản lý tài liệu</h1>
+      <a href="/upload" class="btn btn-primary">+ Thêm tài liệu</a>
+    </div>
+
+    <table class="admin-table">
+      <thead>
+        <tr><th>#</th><th>Tiêu đề</th><th>Môn học</th><th>Người đăng</th><th>Lượt xem</th><th>Ngày đăng</th><th>Thao tác</th></tr>
+      </thead>
+      <tbody>
+        <% docs.forEach((doc, i) => { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td><a href="/documents/<%= doc.id %>" target="_blank"><%= doc.title %></a></td>
+          <td><span class="badge"><%= doc.subject || 'Khác' %></span></td>
+          <td><%= doc.username || 'Ẩn danh' %></td>
+          <td><%= doc.view_count %></td>
+          <td><%= new Date(doc.created_at).toLocaleDateString('vi-VN') %></td>
+          <td class="action-btns">
+            <a href="/admin/documents/edit/<%= doc.id %>" class="btn-sm btn-edit">✏️ Sửa</a>
+            <form action="/admin/documents/delete/<%= doc.id %>" method="POST" style="display:inline" onsubmit="return confirm('Xóa tài liệu này?')">
+              <button type="submit" class="btn-sm btn-delete">🗑 Xóa</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

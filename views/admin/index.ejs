@@ -1,0 +1,57 @@
+<%- include('../partials/header', { title: 'Quản trị' }) %>
+
+<div class="admin-layout">
+  <%- include('../partials/admin-nav') %>
+
+  <div class="admin-main">
+    <h1 class="admin-title">📊 Tổng quan hệ thống</h1>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-icon">👁</div>
+        <div class="stat-value"><%= totalViews.toLocaleString() %></div>
+        <div class="stat-label">Tổng lượt xem</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon">📄</div>
+        <div class="stat-value"><%= totalDocs %></div>
+        <div class="stat-label">Tài liệu</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value"><%= totalUsers %></div>
+        <div class="stat-label">Người dùng</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon">💬</div>
+        <div class="stat-value"><%= totalComments %></div>
+        <div class="stat-label">Bình luận</div>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h2>📋 Tài liệu mới nhất</h2>
+      <table class="admin-table">
+        <thead>
+          <tr><th>Tiêu đề</th><th>Môn học</th><th>Lượt xem</th><th>Ngày đăng</th><th>Thao tác</th></tr>
+        </thead>
+        <tbody>
+          <% recentDocs.forEach(doc => { %>
+          <tr>
+            <td><a href="/documents/<%= doc.id %>"><%= doc.title %></a></td>
+            <td><span class="badge"><%= doc.subject || 'Khác' %></span></td>
+            <td><%= doc.view_count %></td>
+            <td><%= new Date(doc.created_at).toLocaleDateString('vi-VN') %></td>
+            <td>
+              <a href="/admin/documents/edit/<%= doc.id %>" class="btn-sm btn-edit">Sửa</a>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <a href="/admin/documents" class="btn btn-outline mt-2">Xem tất cả tài liệu →</a>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

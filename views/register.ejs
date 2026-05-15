@@ -1,0 +1,37 @@
+<%- include('partials/header', { title: 'Đăng ký' }) %>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">📚</div>
+    <h1>Đăng ký tài khoản</h1>
+    <p class="auth-sub">Tham gia cộng đồng HọcTập Docs</p>
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/auth/register" method="POST" class="auth-form">
+      <div class="form-group">
+        <label for="username">Tên đăng nhập *</label>
+        <input type="text" id="username" name="username" required placeholder="Ít nhất 3 ký tự" minlength="3" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required placeholder="email@example.com">
+      </div>
+      <div class="form-group">
+        <label for="password">Mật khẩu *</label>
+        <input type="password" id="password" name="password" required placeholder="Ít nhất 6 ký tự" minlength="6">
+      </div>
+      <div class="form-group">
+        <label for="confirm">Xác nhận mật khẩu *</label>
+        <input type="password" id="confirm" name="confirm" required placeholder="Nhập lại mật khẩu">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Đăng ký</button>
+    </form>
+
+    <p class="auth-switch">Đã có tài khoản? <a href="/auth/login">Đăng nhập</a></p>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,39 @@
+<%- include('../partials/header', { title: 'Sửa tài liệu' }) %>
+
+<div class="admin-layout">
+  <%- include('../partials/admin-nav') %>
+
+  <div class="admin-main">
+    <h1 class="admin-title">✏️ Sửa tài liệu</h1>
+
+    <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+    <% if (success) { %><div class="alert alert-success"><%= success %></div><% } %>
+
+    <div class="form-container">
+      <form action="/admin/documents/edit/<%= doc.id %>" method="POST">
+        <div class="form-group">
+          <label>Tiêu đề *</label>
+          <input type="text" name="title" value="<%= doc.title %>" required>
+        </div>
+        <div class="form-group">
+          <label>Môn học *</label>
+          <select name="subject" required>
+            <% ['Toán học','Lập trình','Vật lý','Hóa học','Kinh tế','Ngữ văn','Tiếng Anh','Khác'].forEach(s => { %>
+              <option value="<%= s %>" <%= doc.subject === s ? 'selected' : '' %>><%= s %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mô tả</label>
+          <textarea name="description" rows="5"><%= doc.description || '' %></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">💾 Lưu thay đổi</button>
+          <a href="/admin/documents" class="btn btn-outline">Hủy</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

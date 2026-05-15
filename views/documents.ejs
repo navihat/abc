@@ -1,0 +1,64 @@
+<%- include('partials/header', { title: 'Danh sách tài liệu' }) %>
+
+<div class="page-banner">
+  <div class="container">
+    <h1>📂 Kho Tài Liệu</h1>
+    <p>Tìm kiếm và tải về tài liệu học tập phù hợp với bạn</p>
+  </div>
+</div>
+
+<div class="container section">
+  <div class="search-filter-bar">
+    <form action="/documents" method="GET" class="search-form">
+      <div class="search-row">
+        <input type="text" name="q" value="<%= q %>" placeholder="🔍 Tìm kiếm tài liệu..." class="search-input">
+        <select name="subject" class="subject-select">
+          <option value="">Tất cả môn học</option>
+          <% subjects.forEach(s => { %>
+            <option value="<%= s.subject %>" <%= selectedSubject === s.subject ? 'selected' : '' %>><%= s.subject %></option>
+          <% }) %>
+        </select>
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        <% if (q || selectedSubject) { %>
+          <a href="/documents" class="btn btn-outline">Xóa lọc</a>
+        <% } %>
+      </div>
+    </form>
+  </div>
+
+  <% if (q || selectedSubject) { %>
+    <p class="result-info">
+      Tìm thấy <strong><%= docs.length %></strong> tài liệu
+      <% if (selectedSubject) { %> trong môn <strong><%= selectedSubject %></strong><% } %>
+      <% if (q) { %> với từ khóa "<strong><%= q %></strong>"<% } %>
+    </p>
+  <% } %>
+
+  <% if (docs.length === 0) { %>
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h3>Không tìm thấy tài liệu nào</h3>
+      <p>Thử thay đổi từ khóa hoặc bộ lọc</p>
+      <a href="/documents" class="btn btn-primary">Xem tất cả</a>
+    </div>
+  <% } else { %>
+    <div class="doc-grid">
+      <% docs.forEach(doc => { %>
+      <a href="/documents/<%= doc.id %>" class="doc-card">
+        <div class="doc-icon"><%= doc.subject === 'Lập trình' ? '💻' : doc.subject === 'Toán học' ? '📐' : doc.subject === 'Vật lý' ? '⚛️' : doc.subject === 'Hóa học' ? '🧪' : doc.subject === 'Kinh tế' ? '📊' : '📄' %></div>
+        <div class="doc-info">
+          <span class="doc-subject"><%= doc.subject || 'Khác' %></span>
+          <h3 class="doc-title"><%= doc.title %></h3>
+          <p class="doc-desc"><%= (doc.description || '').substring(0, 90) %><%= doc.description && doc.description.length > 90 ? '...' : '' %></p>
+        </div>
+        <div class="doc-meta">
+          <span class="view-count">👁 <%= doc.view_count %></span>
+          <span class="doc-date"><%= new Date(doc.created_at).toLocaleDateString('vi-VN') %></span>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

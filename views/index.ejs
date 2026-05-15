@@ -1,0 +1,126 @@
+<%- include('partials/header', { title: 'Trang chủ' }) %>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">Kho Tài Liệu Học Tập</h1>
+    <p class="hero-sub">Chia sẻ và tải về tài liệu học tập chất lượng cao từ cộng đồng sinh viên</p>
+    <div class="hero-actions">
+      <a href="/documents" class="btn btn-primary">Khám phá tài liệu</a>
+      <a href="/upload" class="btn btn-outline">Đăng tải ngay</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">🔥 Tài liệu nổi bật</h2>
+    <div class="doc-grid">
+      <% featured.forEach(doc => { %>
+      <a href="/documents/<%= doc.id %>" class="doc-card">
+        <div class="doc-icon"><%= doc.subject==='Lập trình'?'💻':doc.subject==='Toán học'?'📐':doc.subject==='Vật lý'?'⚛️':doc.subject==='Hóa học'?'🧪':doc.subject==='Kinh tế'?'📊':'📄' %></div>
+        <div class="doc-info">
+          <span class="doc-subject"><%= doc.subject || 'Khác' %></span>
+          <h3 class="doc-title"><%= doc.title %></h3>
+          <p class="doc-desc"><%= (doc.description || '').substring(0, 80) %><%= doc.description && doc.description.length > 80 ? '...' : '' %></p>
+        </div>
+        <div class="doc-meta">
+          <span class="view-count">👁 <%= doc.view_count %> lượt xem</span>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">🆕 Tài liệu mới nhất</h2>
+    <div class="doc-grid">
+      <% recent.forEach(doc => { %>
+      <a href="/documents/<%= doc.id %>" class="doc-card">
+        <div class="doc-icon"><%= doc.subject==='Lập trình'?'💻':doc.subject==='Toán học'?'📐':doc.subject==='Vật lý'?'⚛️':doc.subject==='Hóa học'?'🧪':doc.subject==='Kinh tế'?'📊':'📄' %></div>
+        <div class="doc-info">
+          <span class="doc-subject"><%= doc.subject || 'Khác' %></span>
+          <h3 class="doc-title"><%= doc.title %></h3>
+          <p class="doc-desc"><%= (doc.description || '').substring(0, 80) %><%= doc.description && doc.description.length > 80 ? '...' : '' %></p>
+        </div>
+        <div class="doc-meta">
+          <span class="view-count">👁 <%= doc.view_count %> lượt xem</span>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+    <div class="text-center mt-4">
+      <a href="/documents" class="btn btn-primary">Xem tất cả tài liệu →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section features">
+  <div class="container">
+    <h2 class="section-title">Tại sao chọn HọcTập Docs?</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3>Miễn phí hoàn toàn</h3>
+        <p>Tải về không giới hạn, không cần trả phí</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎓</div>
+        <h3>Chất lượng cao</h3>
+        <p>Tài liệu được kiểm duyệt bởi cộng đồng</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>Cập nhật liên tục</h3>
+        <p>Thêm tài liệu mới mỗi ngày từ sinh viên</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Cộng đồng</h3>
+        <p>Kết nối với hàng nghìn sinh viên toàn quốc</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popup quảng cáo -->
+<div id="popup-overlay" class="popup-overlay hidden">
+  <div class="popup-box">
+    <button id="popup-close" class="popup-close">✕</button>
+    <div class="popup-content">
+      <div class="popup-icon">📚</div>
+      <h3>Tài liệu nổi bật tuần này</h3>
+      <% if (featured.length > 0) { %>
+        <p><strong><%= featured[0].title %></strong></p>
+        <p>Được xem nhiều nhất với <strong><%= featured[0].view_count %></strong> lượt xem!</p>
+        <a href="/documents/<%= featured[0].id %>" class="btn btn-primary">Xem ngay</a>
+      <% } else { %>
+        <p>Khám phá kho tài liệu học tập phong phú của chúng tôi!</p>
+        <a href="/documents" class="btn btn-primary">Khám phá</a>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<script>
+// Popup logic
+const popupDelay = 60000;
+if (!localStorage.getItem('popup_closed')) {
+  setTimeout(() => {
+    document.getElementById('popup-overlay').classList.remove('hidden');
+  }, popupDelay);
+}
+document.getElementById('popup-close').addEventListener('click', () => {
+  document.getElementById('popup-overlay').classList.add('hidden');
+  localStorage.setItem('popup_closed', '1');
+});
+document.getElementById('popup-overlay').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('popup-overlay')) {
+    document.getElementById('popup-overlay').classList.add('hidden');
+    localStorage.setItem('popup_closed', '1');
+  }
+});
+</script>
+
+<%- include('partials/footer') %>

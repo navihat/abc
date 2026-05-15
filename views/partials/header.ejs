@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %>HọcTập Docs</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text">HọcTập<strong>Docs</strong></span>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="/">Trang chủ</a></li>
+        <li class="has-sub">
+          <a href="/documents">Tài liệu ▾</a>
+          <ul class="submenu">
+            <li><a href="/documents?subject=Toán học">Toán học</a></li>
+            <li><a href="/documents?subject=Lập trình">Lập trình</a></li>
+            <li><a href="/documents?subject=Vật lý">Vật lý</a></li>
+            <li><a href="/documents?subject=Hóa học">Hóa học</a></li>
+            <li><a href="/documents?subject=Kinh tế">Kinh tế</a></li>
+            <li><a href="/documents">Tất cả môn</a></li>
+          </ul>
+        </li>
+        <% if (user) { %>
+          <li><a href="/upload">Đăng tải</a></li>
+        <% } %>
+        <li><a href="/about">Giới thiệu</a></li>
+      </ul>
+    </nav>
+
+    <div class="user-area">
+      <% if (user) { %>
+        <span class="user-name">👤 <%= user.username %></span>
+        <% if (user.role === 'admin') { %>
+          <a href="/admin" class="btn-admin">Quản trị</a>
+        <% } %>
+        <a href="/auth/logout" class="btn-logout">Đăng xuất</a>
+      <% } else { %>
+        <a href="/auth/login" class="btn-login">Đăng nhập</a>
+        <a href="/auth/register" class="btn-register">Đăng ký</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+<main class="main-content">
